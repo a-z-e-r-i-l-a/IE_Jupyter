@@ -1,0 +1,15 @@
+# Dockerfile.nodered
+FROM nodered/node-red
+
+# Install dashboard nodes
+RUN npm install node-red-dashboard node-red-contrib-opcua
+# Install Dashboard 2.0
+RUN npm install --unsafe-perm --no-update-notifier --no-fund --only=production \
+    @flowfuse/node-red-dashboard
+
+COPY ./src/ui_config/flows.json /data/flows.json
+COPY ./src/ui_config/settings.js /data/settings.js
+
+
+
+

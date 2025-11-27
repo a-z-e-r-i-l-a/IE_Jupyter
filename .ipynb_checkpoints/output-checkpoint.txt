@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="/device-error-styles/main.css"/>
+	<title>Error 401</title>
+</head>
+
+<body>
+	<script>
+		// Creating XMLHttpRequest object
+		let xhr = new XMLHttpRequest();
+		let origin = window.location.origin;		
+		let preURL = origin+'/device/edge/';
+		let base64EncodePreURL = window.btoa(preURL);
+		let url = preURL + 'b.service/api/v1/login/'+base64EncodePreURL+'?codeRequired=true';
+		function fetchData(url, callback) {
+			var xhr = new XMLHttpRequest();
+			xhr.open('GET', url, true);
+		
+			xhr.onload = function() {
+				if (xhr.status >= 200 && xhr.status < 400) {
+					// Success!
+					var result = JSON.parse(xhr.responseText);
+					callback(null, result);
+				} else {
+					callback(new Error('Server returned error code: ' + xhr.status));
+				}
+			};
+		
+			xhr.onerror = function() {
+				callback(new Error('Connection error occurred'));
+			};
+		
+			xhr.send();
+		}
+		
+		fetchData(url, function(error, result) {
+			if (error) {
+				console.error(error);
+			} else {
+				if (result.data) {
+						let href = window.location.href;
+						let newCall = result.data;
+						let newURL = new URL(newCall);
+						newURL.searchParams.set("redirect_uri", href)
+						newURL.searchParams.set("connect_uri", preURL)
+						console.log(newURL.toString())
+						window.onbeforeunload = null;
+						//window.location.href = newCall;
+						window.location.href = newURL.toString();
+				}
+			}
+		});
+		
+	</script>
+<header class="main-header">
+	<div class="logo display-flex">
+		<img class="vmiddle" src="/device-error-images/logo.svg">
+	</div>
+	<div class="logo-bottom"></div>
+</header>
+
+<div class="display-flex container">
+	<div class="error-container">
+		<div class="error-headline-top">401</div>
+		<div class="error-headline-middle">Unauthorized</div>
+		<div class="error-headline-bottom">Industrial Edge Management</div>
+		<!-- <p></p> -->
+	</div>
+</div>
+</body>
+</html>

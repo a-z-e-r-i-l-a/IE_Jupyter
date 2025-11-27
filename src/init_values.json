@@ -1,0 +1,17 @@
+{
+    "machine_name": "MillingMachine_31",
+    "enable_monitor": false,
+    "total_active_pw_topic": "ie/d/j/simatic/v1/mbtcp1/dp/r/K21 PAC/1000ms",
+    "total_active_pw_id": "31",
+    "total_act_pw_attr_id": "f39d4f61-2898-4e19-9ed1-eacdbfd54904",
+    "op_sig_data_point_topic_id": 1,
+    "aggregation_interval_min": 0.05,
+    "op_data_source_topic": "ie/d/j/simatic/v1/iih-aggregator-wizard/simulation/op_signal",
+    "aggregation_method": "Asynchronous",    
+    "Init": "0",
+    "Running": "1",
+    "Ended": "2",
+    "Interrupted": "3",
+    "Aborted": "4",
+    "update_start_monitor": true
+}

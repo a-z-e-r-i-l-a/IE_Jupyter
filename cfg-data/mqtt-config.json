@@ -1,0 +1,9 @@
+{
+    "MQTT_USER":"edge",
+    "MQTT_PASSWORD":"edge",
+    "MQTT_IP":"ie-databus",
+    "IIH_USER":"SiGreen.client@wvsc.berlin",
+    "IIH_PASSWORD":"SiGREEN@WvSC2025",
+    "TOPIC_1":"topic1",
+    "TOPIC_2":"topic2"
+}

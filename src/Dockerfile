@@ -1,0 +1,16 @@
+# Dockerfile for the mqtt-pingpong python example
+
+# FROM python:3.8.5-slim-buster
+#FROM python@sha256:b45d63d258d28bf2c62a597daaae2a2d92ea79f2ab968fe3fe461e629d6bd77f
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app/
+
+COPY main.py requirements.txt mqtt_interface.py iih.py opcua_interface.py ./
+COPY ui_config/ ./ui_config/
+
+RUN pip install -r requirements.txt
+RUN apt-get update && apt-get install -y iperf3
+
+
+CMD ["python3","-u","./main.py"]

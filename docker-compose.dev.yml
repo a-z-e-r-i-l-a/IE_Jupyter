@@ -1,0 +1,30 @@
+
+version: "2.4"
+services:
+    nodered_ui:
+        image: nodered_ui:1.1.0
+        environment: # We recommend using cfg-data folder and load config from file rather than environment variables
+            - MQTT_IP=ie-databus 
+            - MQTT_USER=edge
+            - MQTT_PASSWORD=edge
+        expose:
+            - 1880
+        # ports: 
+        #     - 1880:1880
+        networks:
+            - proxy-redirect 
+        mem_limit: 150mb
+
+    nginx:
+        image: nginx_ui:1.1.0
+        ports:
+          - 8080:8080
+          - 1880:1880
+        networks:
+          - proxy-redirect
+        mem_limit: 6mb
+
+networks:
+    proxy-redirect:
+        external:
+            name: proxy-redirect
