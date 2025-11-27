@@ -18,7 +18,10 @@ COPY requirements.txt ./
 COPY ui_config/ ./ui_config/
 
 RUN pip install -r requirements.txt
-RUN apt-get update && apt-get install -y iperf3
+RUN apt-get update 
+RUN apt-get install -y iperf3
+RUN apt-get install -y iputils-ping
+RUN apt-get install -y nmap
 
 # Start JupyterLab
 CMD ["jupyter-lab", "--no-browser", "--port=8093", "--ip=0.0.0.0", "--NotebookApp.token=''", "--NotebookApp.password=''", "--allow-root"]

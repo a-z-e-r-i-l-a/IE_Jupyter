@@ -5,7 +5,7 @@ services:
     ie-jupyter-lab:
         image: ie-jupyter-lab:1.1.0
         ports:
-            #- 8093:8093
+            - 8093:8093
             - 5202:5202
         mem_limit: 200mb
         volumes:
