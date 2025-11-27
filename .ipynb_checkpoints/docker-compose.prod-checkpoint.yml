@@ -1,50 +1,24 @@
 
 version: "2.4"
 services:
-    iih-aggregator-wizard:
-        image: iih-aggregator-wizard:1.1.0
-        environment: # using cfg-data folder and load config from file rather than environment variables
-            - AGG_TOPIC=agg
-            - DEBUG_TOPIC=agg_debug
-            - MQTT_IP=ie-databus
-            - MQTT_USER=edge
-            - MQTT_PASSWORD=edge
-            - MQTT_PORT=1883
-        # expose: 
-        #     - 4203
-        #     - 62520
+
+    ie-jupyter-lab:
+        image: ie-jupyter-lab:1.1.0
         ports:
+            #- 8093:8093
             - 5202:5202
         mem_limit: 200mb
         volumes:
             - './src/ui_config:/app/ui_config'  # persist ui_config folder
             - './ui_config:/data'
-
         working_dir: /app
-      
         networks:
             - proxy-redirect
         
-    nodered_ui:
-        image: nodered_ui:1.1.0
-        environment: # using cfg-data folder and load config from file rather than environment variables
-            - MQTT_IP=ie-databus 
-            - MQTT_USER=edge
-            - MQTT_PASSWORD=edge
-        expose:
-            - 1880
-        # volumes:
-        #     - './ui_config:/data'
-
-        networks:
-            - proxy-redirect 
-        mem_limit: 250mb
-
     nginx:
         image: nginx_ui:1.1.0
         ports:
-          # - 8080:8080
-          - 8091:8091
+          - 8092:8092
         networks:
           - proxy-redirect
         mem_limit: 10mb

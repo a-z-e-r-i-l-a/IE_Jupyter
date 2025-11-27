@@ -1,20 +1,12 @@
 
 version: "2.4"
 services:
-    iih-aggregator-wizard:
+
+    ie-jupyter-lab:
         build: ./src/
-        image: iih-aggregator-wizard:1.1.0
-        environment:
-            - AGG_TOPIC=agg
-            - DEBUG_TOPIC=agg_debug
-            - MQTT_IP=ie-databus 
-            - MQTT_USER=edge
-            - MQTT_PASSWORD=edge
-            - MQTT_PORT=1883
-        expose: 
-            - 4203
-            - 62520
+        image: ie-jupyter-lab:1.1.0
         ports:
+            #- 8093:8093
             - 5202:5202
         mem_limit: 300mb
         volumes:
@@ -23,28 +15,12 @@ services:
         networks:
             - proxy-redirect
             
-    ie-databus: 
-        image: eclipse-mosquitto:1.6
-        networks:
-            - proxy-redirect
-            
-    nodered_ui:
-        image: nodered_ui:1.1.0
-        build:
-            context: .
-            dockerfile: ./src/Dockerfile.nodered
-        # ports:
-        #   - 1880:1880
-        networks:
-            - proxy-redirect 
-            
     nginx:
         image: nginx_ui:1.1.0
         build:
             context: .
             dockerfile: ./src/Dockerfile.nginx
         ports:
-          # - 8080:8080
           - 8092:8092
         networks:
           - proxy-redirect
