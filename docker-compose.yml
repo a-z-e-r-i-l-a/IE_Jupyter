@@ -45,7 +45,7 @@ services:
             dockerfile: ./src/Dockerfile.nginx
         ports:
           # - 8080:8080
-          - 8091:8091
+          - 8092:8092
         networks:
           - proxy-redirect
           
